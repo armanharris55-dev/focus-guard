@@ -38,7 +38,7 @@ class MainActivity : Activity() {
                 Store.lock(this, "shutdown", Store.now() + m * 60000L); vpn() } }, LinearLayout.LayoutParams(0, -2, 1f))
 
         box.addView(title("৩. ১৮+ কনটেন্ট অটো ব্লক"))
-        box.addView(btn("৩০ দিনের জন্য চালু করুন (অ্যাপ খুললে নিজে বাড়ে)") { confirm("এই ৩০ দিন বন্ধ করা যাবে না। চালু করবেন?") { Store.lock(this, "adult", Store.now() + 30 * DAY); vpn() } })
+        box.addView(btn("১০ বছরের জন্য চালু করুন (আর বন্ধ করা যাবে না)") { confirm("এটা ১০ বছর বন্ধ করা যাবে না, Settings-ও খোলা যাবে না। নিশ্চিত?") { Store.lock(this, "adult", Store.now() + 3650 * DAY); vpn() } })
 
         box.addView(title("৪. সাইট ও অ্যাপ লক"))
         val days = Spinner(this); val opts = listOf(1, 3, 7, 30)
@@ -73,7 +73,7 @@ class MainActivity : Activity() {
     override fun onActivityResult(r: Int, c: Int, d: Intent?) { if (r == 1 && c == RESULT_OK) startService(Intent(this, DnsVpn::class.java)) }
 
     private val tick = object : Runnable { override fun run() { refresh(); h.postDelayed(this, 1000) } }
-    override fun onResume() { super.onResume(); if (Store.adult(this)) Store.lock(this, "adult", Store.now() + 30 * DAY); tick.run() }
+    override fun onResume() { super.onResume(); if (Store.adult(this)) Store.lock(this, "adult", Store.now() + 3650 * DAY); tick.run() }
     override fun onPause() { h.removeCallbacks(tick) }
 
     private fun fmt(ms: Long): String { val s = ms / 1000; return if (s >= 86400) "${s / 86400} দিন" else "%02d:%02d:%02d".format(s / 3600, s % 3600 / 60, s % 60) }
